@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | Study Space</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237865ed'/%3E%3Cstop offset='100%25' stop-color='%23a18aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M32 13l5.2 13.8L51 32l-13.8 5.2L32 51l-5.2-13.8L13 32l13.8-5.2z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .profile-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .profile-hero {
+            padding: 60px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .profile-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .profile-hero p {
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .profile-main {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .profile-card {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .profile-avatar {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 20px;
+            border-radius: 35px;
+            background: linear-gradient(135deg, #7865ed, #b39cff);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 50px;
+        }
+
+        .profile-user {
+            text-align: center;
+        }
+
+        .profile-user h2 {
+            margin-bottom: 8px;
+        }
+
+        .profile-user p {
+            color: var(--muted);
+        }
+
+        .profile-edit {
+            margin-top: 25px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .profile-edit input,
+        .profile-edit textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            font: inherit;
+            outline: none;
+        }
+
+        .profile-edit textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .profile-edit button {
+            min-height: 52px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .profile-stat {
+            padding: 25px;
+            border-radius: 20px;
+            background: var(--surface2);
+        }
+
+        .profile-stat p {
+            color: var(--muted);
+        }
+
+        .profile-stat h2 {
+            margin-top: 12px;
+            font-size: 30px;
+        }
+
+        .profile-section {
+            margin-top: 45px;
+        }
+
+        .profile-section h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .profile-section-description {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .achievement-card {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: .3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .achievement-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .achievement-card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .profile-goals {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .profile-goal {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .profile-goal h3 {
+            margin-bottom: 12px;
+        }
+
+        .profile-goal p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .profile-bottom {
+            padding: 35px;
+            border-radius: 25px;
+            background: var(--surface2);
+            margin-top: 45px;
+        }
+
+        .profile-bottom p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .profile-main {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .profile-hero {
+                padding: 40px 25px;
+            }
+
+            .profile-hero h1 {
+                font-size: 31px;
+            }
+
+            .achievement-grid,
+            .profile-goals,
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header class="header">
+    <div class="logo">✦ STUDY SPACE</div>
+
+    <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="planner.html">Планер</a>
+        <a href="flashcards.html">Карточки</a>
+        <a href="focus.html">Фокус</a>
+        <a href="profile.html">Профиль</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <button id="themeBtn" class="theme-btn">☾</button>
+</header>
+
+<main class="profile-page">
+
+    <section class="profile-hero">
+        <h1>Твой личный кабинет ✨</h1>
+        <p>
+            Следи за своим развитием, сохраняй достижения,
+            ставь цели и наблюдай за своим учебным прогрессом.
+        </p>
+    </section>
+
+    <section class="profile-main">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">✦</div>
+
+            <div class="profile-user">
+                <h2 id="profileName">Мой профиль</h2>
+                <p id="profileDescription">Место для новых знаний и достижений.</p>
+            </div>
+
+            <div class="profile-edit">
+                <h3>Настроить профиль</h3>
+
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Твоё имя"
+                >
+
+                <textarea
+                    id="descriptionInput"
+                    placeholder="Расскажи немного о себе..."
+                ></textarea>
+
+                <button id="saveProfile">Сохранить изменения</button>
+            </div>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h2 style="margin-bottom:25px">Моя статистика</h2>
+
+            <div class="profile-stats">
+
+                <div class="profile-stat">
+                    <p>📋 Выполнено задач</p>
+                    <h2 id="profileTasks">0</h2>
+                </div>
+
+                <div class="profile-stat">
+                    <p>🗂 Карточек создано</p>
+                    <h2 id="profileCards">0</h2>
+                </div>
+
+                <div class="profile-stat">
+                    <p>⏱ Минут обучения</p>
+                    <h2 id="profileMinutes">0</h2>
+                </div>
+
+                <div class="profile-stat">
+                    <p>🌟 Достижения</p>
+                    <h2 id="profileAchievements">0</h2>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="profile-section">
+
+        <h2>Мои достижения 🏆</h2>
+
+        <p class="profile-section-description">
+            Выполняй задачи, создавай карточки и занимайся регулярно,
+            чтобы открывать новые достижения.
+        </p>
+
+        <div class="achievement-grid">
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🌱</div>
+                <h3>Первый шаг</h3>
+                <p>Создай свою первую учебную задачу.</p>
+                <span id="achievementTask">Не открыто</span>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">📚</div>
+                <h3>Любознательный</h3>
+                <p>Создай первую карточку для повторения.</p>
+                <span id="achievementCard">Не открыто</span>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">⏰</div>
+                <h3>Время учиться</h3>
+                <p>Накопи 25 минут учебного времени.</p>
+                <span id="achievementTime">Не открыто</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="profile-section">
+
+        <h2>Мои цели 🎯</h2>
+
+        <p class="profile-section-description">
+            Записывай цели, которые хочешь постепенно достичь.
+        </p>
+
+        <div class="profile-goals">
+
+            <div class="profile-goal">
+                <h3>💻 Программирование</h3>
+                <p>Научиться создавать собственные сайты и приложения.</p>
+            </div>
+
+            <div class="profile-goal">
+                <h3>🌍 Изучение языков</h3>
+                <p>Расширять словарный запас и практиковать новые языки.</p>
+            </div>
+
+            <div class="profile-goal">
+                <h3>📖 Школьные знания</h3>
+                <p>Повторять темы и лучше понимать сложные предметы.</p>
+            </div>
+
+            <div class="profile-goal">
+                <h3>✨ Постоянное развитие</h3>
+                <p>Пробовать новые направления и открывать интересные темы.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="profile-bottom">
+        <h2>Ты уже движешься вперёд 💜</h2>
+        <p>
+            Каждый урок, каждая решённая задача и каждая новая идея —
+            это часть твоего развития. Не забывай отмечать даже небольшие успехи.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>✦ STUDY SPACE — Learn something new every day.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+
+</body>
+</html>

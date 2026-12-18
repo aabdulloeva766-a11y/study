@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планер | Study Space</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237865ed'/%3E%3Cstop offset='100%25' stop-color='%23a18aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M32 13l5.2 13.8L51 32l-13.8 5.2L32 51l-5.2-13.8L13 32l13.8-5.2z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .planner-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .planner-hero {
+            padding: 60px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .planner-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .planner-hero p {
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .planner-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0 45px;
+        }
+
+        .planner-stat {
+            padding: 27px;
+            border-radius: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .planner-stat span {
+            color: var(--muted);
+        }
+
+        .planner-stat h2 {
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .planner-layout {
+            display: grid;
+            grid-template-columns: 1.4fr .8fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .planner-panel {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .planner-panel h2 {
+            margin-bottom: 20px;
+        }
+
+        .planner-panel input,
+        .planner-panel select {
+            width: 100%;
+            height: 55px;
+            padding: 0 15px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .planner-panel input:focus,
+        .planner-panel select:focus {
+            border-color: var(--primary);
+        }
+
+        .planner-add-btn {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .planner-progress {
+            margin: 25px 0;
+            padding: 25px;
+            background: var(--surface2);
+            border-radius: 20px;
+        }
+
+        .planner-progress-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .planner-progress-track {
+            height: 12px;
+            border-radius: 20px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .planner-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7865ed, #b39cff);
+            border-radius: 20px;
+            transition: .4s;
+        }
+
+        .planner-task-list {
+            display: grid;
+            gap: 13px;
+            margin-top: 25px;
+        }
+
+        .planner-task {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            border-radius: 17px;
+        }
+
+        .planner-task-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .planner-task-info h3 {
+            overflow-wrap: anywhere;
+            font-size: 16px;
+        }
+
+        .planner-task-info p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .planner-task.done h3 {
+            text-decoration: line-through;
+            opacity: .5;
+        }
+
+        .planner-task input[type="checkbox"] {
+            width: 21px;
+            height: 21px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .planner-task button {
+            border: none;
+            background: transparent;
+            color: #ed6b83;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .planner-side-card {
+            padding: 25px;
+            border-radius: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .planner-side-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .planner-side-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .planner-timeline {
+            display: grid;
+            gap: 18px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .timeline-time {
+            min-width: 60px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .planner-empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .planner-bottom {
+            margin-top: 45px;
+            padding: 35px;
+            border-radius: 25px;
+            background: var(--surface2);
+        }
+
+        .planner-bottom p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 800px) {
+            .planner-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .planner-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .planner-hero {
+                padding: 40px 25px;
+            }
+
+            .planner-hero h1 {
+                font-size: 31px;
+            }
+
+            .planner-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header class="header">
+    <div class="logo">✦ STUDY SPACE</div>
+
+    <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="planner.html">Планер</a>
+        <a href="flashcards.html">Карточки</a>
+        <a href="focus.html">Фокус</a>
+        <a href="profile.html">Профиль</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <button id="themeBtn" class="theme-btn">☾</button>
+</header>
+
+<main class="planner-page">
+
+    <section class="planner-hero">
+        <h1>Твой личный планер ✨</h1>
+        <p>
+            Организуй учебный день, записывай важные дела и следи за своим
+            прогрессом. Маленькие шаги каждый день помогают достигать больших целей.
+        </p>
+    </section>
+
+    <section class="planner-stats">
+
+        <div class="planner-stat">
+            <span>📋 Всего задач</span>
+            <h2 id="plannerTotal">0</h2>
+        </div>
+
+        <div class="planner-stat">
+            <span>✅ Выполнено</span>
+            <h2 id="plannerDone">0</h2>
+        </div>
+
+        <div class="planner-stat">
+            <span>⏳ Осталось</span>
+            <h2 id="plannerRemaining">0</h2>
+        </div>
+
+    </section>
+
+    <section class="planner-layout">
+
+        <div class="planner-panel">
+
+            <h2>Мои задачи</h2>
+            <p style="color:var(--muted);margin-bottom:22px">
+                Добавляй дела и отмечай их после выполнения.
+            </p>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Например: изучить JavaScript"
+            >
+
+            <select id="taskCategory">
+                <option value="Учёба">📚 Учёба</option>
+                <option value="Программирование">💻 Программирование</option>
+                <option value="Языки">🌍 Языки</option>
+                <option value="Домашние дела">🏠 Домашние дела</option>
+                <option value="Другое">✨ Другое</option>
+            </select>
+
+            <input type="date" id="taskDate">
+
+            <button class="planner-add-btn" id="addTask">
+                + Добавить задачу
+            </button>
+
+            <div class="planner-progress">
+                <div class="planner-progress-top">
+                    <strong>Мой прогресс</strong>
+                    <strong id="plannerPercent">0%</strong>
+                </div>
+
+                <div class="planner-progress-track">
+                    <div class="planner-progress-fill" id="plannerProgress"></div>
+                </div>
+            </div>
+
+            <div class="planner-task-list" id="taskList">
+                <p class="planner-empty">Пока нет задач. Добавь первую!</p>
+            </div>
+
+        </div>
+
+        <aside>
+
+            <div class="planner-side-card">
+                <h3>🌟 Советы для продуктивности</h3>
+                <p>
+                    Начинай с самой важной задачи. Разделяй большие дела
+                    на маленькие этапы и обязательно оставляй время на отдых.
+                </p>
+            </div>
+
+            <div class="planner-side-card">
+                <h3>📅 Пример расписания</h3>
+
+                <div class="planner-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-time">09:00</span>
+                        <div>
+                            <strong>Повторение</strong>
+                            <p>Повтори вчерашний материал.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">10:00</span>
+                        <div>
+                            <strong>Новая тема</strong>
+                            <p>Изучи что-нибудь новое.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">12:00</span>
+                        <div>
+                            <strong>Практика</strong>
+                            <p>Реши несколько заданий.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">16:00</span>
+                        <div>
+                            <strong>Повторение</strong>
+                            <p>Закрепи полученные знания.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="planner-side-card">
+                <h3>💜 Помни</h3>
+                <p>
+                    Не обязательно выполнять всё идеально.
+                    Важно постепенно двигаться вперёд и замечать свои успехи.
+                </p>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <section class="planner-bottom">
+        <h2>Твой день — твои возможности ✨</h2>
+        <p>
+            Используй планер, чтобы не забывать о важных делах.
+            Записывай задачи, следи за выполнением и радуйся каждому завершённому этапу.
+            Твой прогресс начинается с одного маленького действия.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>✦ STUDY SPACE — Learn something new every day.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/planner.js"></script>
+
+<script>
+    function updatePlannerStats() {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        let done = tasks.filter(function(task) {
+            return task.done === true;
+        });
+
+        let remaining = tasks.length - done.length;
+
+        let percent = 0;
+
+        if (tasks.length > 0) {
+            percent = Math.round(done.length / tasks.length * 100);
+        }
+
+        document.querySelector("#plannerTotal").textContent = tasks.length;
+        document.querySelector("#plannerDone").textContent = done.length;
+        document.querySelector("#plannerRemaining").textContent = remaining;
+        document.querySelector("#plannerPercent").textContent = percent + "%";
+        document.querySelector("#plannerProgress").style.width = percent + "%";
+    }
+
+    updatePlannerStats();
+
+    document.querySelector("#taskList").addEventListener("click", function() {
+        setTimeout(updatePlannerStats, 50);
+    });
+
+    document.querySelector("#addTask").addEventListener("click", function() {
+        setTimeout(updatePlannerStats, 50);
+    });
+</script>
+
+</body>
+</html>

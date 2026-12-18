@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фокус | Study Space</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237865ed'/%3E%3Cstop offset='100%25' stop-color='%23a18aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M32 13l5.2 13.8L51 32l-13.8 5.2L32 51l-5.2-13.8L13 32l13.8-5.2z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .focus-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .focus-hero {
+            padding: 60px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .focus-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .focus-hero p {
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .focus-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .focus-stat {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+        }
+
+        .focus-stat p {
+            color: var(--muted);
+        }
+
+        .focus-stat h2 {
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .focus-layout {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .focus-panel {
+            padding: 35px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .focus-panel h2 {
+            margin-bottom: 15px;
+        }
+
+        .focus-timer-area {
+            text-align: center;
+            padding: 35px 10px;
+        }
+
+        .focus-timer-circle {
+            width: 280px;
+            height: 280px;
+            max-width: 100%;
+            margin: 25px auto;
+            border-radius: 50%;
+            border: 12px solid var(--surface2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(121, 101, 237, .12);
+        }
+
+        .focus-timer-circle h1 {
+            font-size: 65px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .focus-timer-circle p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .focus-modes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .focus-modes button {
+            min-width: 115px;
+            min-height: 45px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .focus-modes button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .focus-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .focus-controls button {
+            min-width: 130px;
+            min-height: 53px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .focus-controls button:last-child {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .focus-side-card {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            margin-bottom: 20px;
+        }
+
+        .focus-side-card h3 {
+            margin-bottom: 13px;
+        }
+
+        .focus-side-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .focus-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 45px 0;
+        }
+
+        .focus-tip-card {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .focus-tip-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .focus-tip-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .focus-bottom {
+            padding: 35px;
+            background: var(--surface2);
+            border-radius: 25px;
+        }
+
+        .focus-bottom p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .focus-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .focus-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-hero {
+                padding: 40px 25px;
+            }
+
+            .focus-hero h1 {
+                font-size: 31px;
+            }
+
+            .focus-panel {
+                padding: 20px;
+            }
+
+            .focus-timer-circle {
+                width: 230px;
+                height: 230px;
+            }
+
+            .focus-timer-circle h1 {
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header class="header">
+    <div class="logo">✦ STUDY SPACE</div>
+
+    <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="planner.html">Планер</a>
+        <a href="flashcards.html">Карточки</a>
+        <a href="focus.html">Фокус</a>
+        <a href="profile.html">Профиль</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <button id="themeBtn" class="theme-btn">☾</button>
+</header>
+
+<main class="focus-page">
+
+    <section class="focus-hero">
+        <h1>Время сосредоточиться ✨</h1>
+        <p>
+            Выдели немного времени для учёбы, отключи отвлекающие факторы
+            и спокойно занимайся в собственном темпе.
+        </p>
+    </section>
+
+    <section class="focus-stats">
+
+        <div class="focus-stat">
+            <p>⏱ Всего минут</p>
+            <h2 id="focusTotal">0</h2>
+        </div>
+
+        <div class="focus-stat">
+            <p>📚 Учебных сессий</p>
+            <h2 id="focusSessions">0</h2>
+        </div>
+
+        <div class="focus-stat">
+            <p>🌟 Сегодня</p>
+            <h2 id="focusToday">0 мин</h2>
+        </div>
+
+    </section>
+
+    <section class="focus-layout">
+
+        <div class="focus-panel">
+
+            <h2>Таймер концентрации</h2>
+
+            <p style="color:var(--muted)">
+                Выбери режим и начни свою сессию.
+            </p>
+
+            <div class="focus-modes">
+                <button class="active" data-time="25" id="modeWork">
+                    Учёба · 25 мин
+                </button>
+
+                <button data-time="5" id="modeShort">
+                    Перерыв · 5 мин
+                </button>
+
+                <button data-time="15" id="modeLong">
+                    Отдых · 15 мин
+                </button>
+            </div>
+
+            <div class="focus-timer-area">
+
+                <div class="focus-timer-circle">
+                    <h1 id="timerDisplay">25:00</h1>
+                    <p id="timerStatus">Готов к началу</p>
+                </div>
+
+                <div class="focus-controls">
+                    <button id="startTimer">▶ Начать</button>
+                    <button id="resetTimer">↻ Сбросить</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside>
+
+            <div class="focus-side-card">
+                <h3>🎯 Твоя цель</h3>
+                <p>
+                    Сосредоточься на одной задаче. Не нужно торопиться —
+                    главное, спокойно продвигаться вперёд.
+                </p>
+            </div>
+
+            <div class="focus-side-card">
+                <h3>🌿 Во время перерыва</h3>
+                <p>
+                    Отдохни от экрана, попей воды, немного подвигайся
+                    или просто смени обстановку.
+                </p>
+            </div>
+
+            <div class="focus-side-card">
+                <h3>💜 Напоминание</h3>
+                <p>
+                    Отдых — важная часть обучения. Не забывай делать перерывы
+                    и прислушиваться к своему самочувствию.
+                </p>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <section class="focus-tips">
+
+        <div class="focus-tip-card">
+            <h3>📵 Меньше отвлечений</h3>
+            <p>Убери лишние вкладки и подготовь всё необходимое перед началом.</p>
+        </div>
+
+        <div class="focus-tip-card">
+            <h3>📝 Одна задача</h3>
+            <p>Выбери одно дело и удели ему внимание вместо нескольких одновременно.</p>
+        </div>
+
+        <div class="focus-tip-card">
+            <h3>☕ Отдыхай</h3>
+            <p>Делай перерывы между занятиями и не забывай о полноценном отдыхе.</p>
+        </div>
+
+    </section>
+
+    <section class="focus-bottom">
+        <h2>Каждая минута имеет значение ✨</h2>
+        <p>
+            Не сравнивай свой темп с другими. Учись постепенно, отмечай
+            свои достижения и помни, что регулярность важнее спешки.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>✦ STUDY SPACE — Learn something new every day.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/focus.js"></script>
+
+<script>
+    function updateFocusStats() {
+        let total = Number(localStorage.getItem("focusMinutes")) || 0;
+        let sessions = Number(localStorage.getItem("focusSessions")) || 0;
+        let today = Number(localStorage.getItem("focusToday")) || 0;
+        let savedDate = localStorage.getItem("focusDate");
+        let currentDate = new Date().toLocaleDateString();
+
+        if (savedDate !== currentDate) {
+            today = 0;
+            localStorage.setItem("focusToday", "0");
+            localStorage.setItem("focusDate", currentDate);
+        }
+
+        document.querySelector("#focusTotal").textContent = total;
+        document.querySelector("#focusSessions").textContent = sessions;
+        document.querySelector("#focusToday").textContent = today + " мин";
+    }
+
+    updateFocusStats();
+</script>
+
+</body>
+</html>

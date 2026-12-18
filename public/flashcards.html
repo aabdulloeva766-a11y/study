@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточки | Study Space</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237865ed'/%3E%3Cstop offset='100%25' stop-color='%23a18aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M32 13l5.2 13.8L51 32l-13.8 5.2L32 51l-5.2-13.8L13 32l13.8-5.2z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .flash-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .flash-hero {
+            padding: 60px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .flash-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .flash-hero p {
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .flash-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .flash-stat {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+        }
+
+        .flash-stat p {
+            color: var(--muted);
+        }
+
+        .flash-stat h2 {
+            margin-top: 12px;
+            font-size: 32px;
+        }
+
+        .flash-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .flash-panel {
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .flash-panel h2 {
+            margin-bottom: 20px;
+        }
+
+        .flash-panel input {
+            width: 100%;
+            height: 55px;
+            padding: 0 17px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface2);
+            color: var(--text);
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .flash-panel input:focus {
+            border-color: var(--primary);
+        }
+
+        .flash-add-btn {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .flash-study-area {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .flash-study-card {
+            min-height: 260px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #7865ed, #a18aff);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+            overflow-wrap: anywhere;
+        }
+
+        .flash-study-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flash-study-card h2 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .flash-study-card p {
+            opacity: .85;
+        }
+
+        .flash-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .flash-controls button {
+            min-width: 95px;
+            min-height: 48px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .flash-controls button:hover {
+            border-color: var(--primary);
+        }
+
+        .flash-list {
+            display: grid;
+            gap: 13px;
+            margin-top: 20px;
+        }
+
+        .flash-list-item {
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            border-radius: 15px;
+        }
+
+        .flash-list-item span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .flash-list-item button {
+            border: none;
+            background: transparent;
+            color: #ed6b83;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .flash-empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .flash-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 45px 0;
+        }
+
+        .flash-info-card {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .flash-info-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .flash-info-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .flash-tip {
+            padding: 35px;
+            border-radius: 25px;
+            background: var(--surface2);
+            margin-top: 40px;
+        }
+
+        .flash-tip p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .flash-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .flash-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .flash-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .flash-hero {
+                padding: 40px 25px;
+            }
+
+            .flash-hero h1 {
+                font-size: 31px;
+            }
+
+            .flash-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header class="header">
+    <div class="logo">✦ STUDY SPACE</div>
+
+    <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="planner.html">Планер</a>
+        <a href="flashcards.html">Карточки</a>
+        <a href="focus.html">Фокус</a>
+        <a href="profile.html">Профиль</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <button id="themeBtn" class="theme-btn">☾</button>
+</header>
+
+<main class="flash-page">
+
+    <section class="flash-hero">
+        <h1>Учись с помощью карточек ✨</h1>
+        <p>
+            Создавай собственные карточки с вопросами и ответами.
+            Повторяй слова, формулы и важные понятия в удобном темпе.
+        </p>
+    </section>
+
+    <section class="flash-stats">
+
+        <div class="flash-stat">
+            <p>🗂 Всего карточек</p>
+            <h2 id="flashTotal">0</h2>
+        </div>
+
+        <div class="flash-stat">
+            <p>🔄 Текущая карточка</p>
+            <h2 id="flashCurrent">0</h2>
+        </div>
+
+        <div class="flash-stat">
+            <p>📖 Режим</p>
+            <h2 style="font-size:22px">Повторение</h2>
+        </div>
+
+    </section>
+
+    <section class="flash-layout">
+
+        <div class="flash-panel">
+
+            <h2>Создать карточку</h2>
+
+            <p style="color:var(--muted);margin-bottom:20px">
+                Напиши вопрос и ответ, которые хочешь запомнить.
+            </p>
+
+            <input
+                type="text"
+                id="frontInput"
+                placeholder="Вопрос или слово..."
+            >
+
+            <input
+                type="text"
+                id="backInput"
+                placeholder="Ответ или перевод..."
+            >
+
+            <button class="flash-add-btn" id="addFlashcard">
+                + Создать карточку
+            </button>
+
+            <h2 style="margin-top:35px">Мои карточки</h2>
+
+            <div class="flash-list" id="flashcardList">
+                <p class="flash-empty">Пока нет карточек.</p>
+            </div>
+
+        </div>
+
+        <div class="flash-panel">
+
+            <h2>Повторение</h2>
+
+            <p style="color:var(--muted);margin-bottom:15px">
+                Нажми на карточку, чтобы увидеть обратную сторону.
+            </p>
+
+            <div class="flash-study-area">
+
+                <div class="flash-study-card" id="flashcard">
+                    <h2 id="flashcardText">Твоя карточка</h2>
+                    <p id="flashcardHint">Добавь карточки, чтобы начать</p>
+                </div>
+
+                <div class="flash-controls">
+                    <button id="prevCard">← Назад</button>
+                    <button id="flipCard">Перевернуть</button>
+                    <button id="nextCard">Вперёд →</button>
+                </div>
+
+                <div class="flash-controls">
+                    <button id="shuffleCards">🔀 Перемешать</button>
+                </div>
+
+                <p style="color:var(--muted);margin-top:20px" id="flashCounter">
+                    0 / 0
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="flash-info-grid">
+
+        <div class="flash-info-card">
+            <h3>🧠 Запоминай</h3>
+            <p>Проверяй себя, пытаясь вспомнить ответ до переворачивания карточки.</p>
+        </div>
+
+        <div class="flash-info-card">
+            <h3>🔄 Повторяй</h3>
+            <p>Возвращайся к сложным словам и понятиям несколько раз.</p>
+        </div>
+
+        <div class="flash-info-card">
+            <h3>⭐ Создавай</h3>
+            <p>Добавляй собственные вопросы по любым школьным предметам.</p>
+        </div>
+
+    </section>
+
+    <section class="flash-tip">
+        <h2>💜 Как заниматься эффективнее?</h2>
+        <p>
+            Создавай небольшие наборы карточек по одной теме.
+            Сначала прочитай вопрос, попробуй самостоятельно вспомнить ответ,
+            а затем переверни карточку и проверь себя.
+            Регулярное повторение помогает лучше закреплять материал.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>✦ STUDY SPACE — Learn something new every day.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/flashcards.js"></script>
+
+<script>
+    function updateFlashStats() {
+        let cards = JSON.parse(localStorage.getItem("flashcards")) || [];
+
+        document.querySelector("#flashTotal").textContent = cards.length;
+
+        if (cards.length === 0) {
+            document.querySelector("#flashCurrent").textContent = "0";
+        }
+    }
+
+    updateFlashStats();
+
+    document.querySelector("#addFlashcard").addEventListener("click", function() {
+        setTimeout(updateFlashStats, 50);
+    });
+
+    document.querySelector("#flashcardList").addEventListener("click", function() {
+        setTimeout(updateFlashStats, 50);
+    });
+</script>
+
+</body>
+</html>
